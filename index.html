@@ -565,7 +565,8 @@ body {
     ================================= -->
     <audio
       id="flui-audio"
-      preload="none"
+      autoplay
+      preload="auto"
       crossorigin="anonymous"
     >
       <source
@@ -800,6 +801,20 @@ body {
   setInterval(atualizarMusica, 3000);
 
   setTimeout(atualizarMusica, 2000);
+
+  /* TENTATIVA DE REPRODUÇÃO AUTOMÁTICA
+     O navegador pode bloquear áudio com som até haver interação do visitante. */
+  audio.play()
+    .then(function() {
+      playButton.innerHTML = "❚❚";
+      playButton.setAttribute("aria-label", "Pausar");
+      waves.classList.add("flui-playing");
+    })
+    .catch(function(error) {
+      console.log("Autoplay bloqueado pelo navegador. O visitante pode tocar em ▶.", error);
+      playButton.innerHTML = "▶";
+      playButton.setAttribute("aria-label", "Reproduzir");
+    });
 
 })();
 </script>
